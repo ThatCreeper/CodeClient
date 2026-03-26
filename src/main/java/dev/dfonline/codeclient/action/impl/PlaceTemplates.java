@@ -220,7 +220,7 @@ public class PlaceTemplates extends Action {
             if (cooldown > 0) cooldown--;
             Operation closestOperation = null;
             operations.removeIf(Operation::isComplete);
-            operations.removeIf(Operation::isOpen);
+            operations.removeIf(x->!x.open);
             for (Operation operation : operations.stream().toList()) {
                 double distanceToCurrentOperation = (operation.pos().distanceTo(CodeClient.MC.player.getEyePos()));
                 if (distanceToCurrentOperation <= 5.8 && operation.isOpen() && !operation.isComplete()) {

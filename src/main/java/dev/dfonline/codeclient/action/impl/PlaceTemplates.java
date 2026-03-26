@@ -220,6 +220,7 @@ public class PlaceTemplates extends Action {
             if (cooldown > 0) cooldown--;
             Operation closestOperation = null;
             operations.removeIf(Operation::isComplete);
+            operations.removeIf(Operation::isOpen);
             for (Operation operation : operations.stream().toList()) {
                 double distanceToCurrentOperation = (operation.pos().distanceTo(CodeClient.MC.player.getEyePos()));
                 if (distanceToCurrentOperation <= 5.8 && operation.isOpen() && !operation.isComplete()) {
@@ -242,14 +243,14 @@ public class PlaceTemplates extends Action {
                     }
                     return;
                 }
-                if ((closestOperation == null) || (distanceToCurrentOperation < closestOperation.pos().distanceTo(CodeClient.MC.player.getEyePos()))) {
+                if ((closestOperation == null || (distanceToCurrentOperation < closestOperation.pos().distanceTo(CodeClient.MC.player.getEyePos()))) && operation.open && !operation.complete) {
                     closestOperation = operation;
                 }
             }
             if (closestOperation == null) {
-                for (Operation operation : operations) {
-                    operation.setOpen(!operation.isComplete());
-                }
+//                for (Operation operation : operations) {
+//                    operation.setOpen(!operation.isComplete());
+//                }
             } else {
                 goTo = new GoTo(closestOperation.pos().add(-2, 0.5, 0), () -> this.goTo = null);
                 goTo.init();
